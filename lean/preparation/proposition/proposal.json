@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Page seven, Section Nine, Problem Nine dot One, second sentence, specialised to seven leaves per centre.",
+      "id": "fixed-case",
+      "lean_fragment": "let Vertices := Bool ⊕ (Fin 7 ⊕ Fin 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $D(7,7)$ consists of two adjacent centres with seven distinct pendant leaves at each centre.",
+      "id": "double-star-vertices",
+      "lean_fragment": "Bool ⊕ (Fin 7 ⊕ Fin 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres with seven distinct pendant leaves at each centre",
+      "id": "double-star-adjacency",
+      "lean_fragment": "let adjacent (u v : Vertices) : Prop :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A colouring assigns one of three colours to each edge of the complete graph $K_n$ and may leave colours unused.",
+      "id": "three-edge-colourings",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 16) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges omit a common colour",
+      "id": "common-omitted-colour",
+      "lean_fragment": "∃ (c : Fin 3) (f : Vertices ≃ Fin 16),\n      ∀ u v, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are ordinary subgraphs.",
+      "id": "ordinary-spanning-copy",
+      "lean_fragment": "(f : Vertices ≃ Fin 16),\n      ∀ u v, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree has sixteen vertices, so $R^3_2(D(7,7))\\ge 16$.",
+      "id": "ramsey-equality",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 16) (Fin 3),\n    ∃ (c : Fin 3) (f : Vertices ≃ Fin 16),\n      ∀ u v, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether $R^3_2(D(7,7))=16$. Equivalently, prove or disprove that every edge colouring of $K_{16}$ with three available colours contains a copy of $D(7,7)$ whose edges omit some colour.",
+      "id": "prior-countercolouring",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 16) (Fin 3),\n    ∃ (c : Fin 3) (f : Vertices ≃ Fin 16),\n      ∀ u v, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-205b67d5393cc1dc45a512bc1f634926530f1f26",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asserts that every edge colouring of the complete graph on sixteen vertices, with three colours available, contains an ordinary copy of the double star with seven leaves at each centre such that all edges of the copy avoid the same colour. Since the tree itself has sixteen vertices, the proposition is equivalent to saying that the colour-avoiding Ramsey number for this tree is exactly sixteen. The countercolouring shows that this number is at least seventeen.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question in the first version of their preprint on double-star Ramsey numbers with one colour omitted. Trureturing’s blow-up theorem for spanning copies supplies the countercolouring.",
+      "motivation": "Problem Nine Point One asks whether every edge colouring with three available colours forces a colour-avoiding copy of a balanced double star in a complete graph with as many vertices as the tree. This entry considers the case of seven leaves at each centre.",
+      "statement": "Determine whether $R^3_2(D(7,7))=16$. Equivalently, prove or disprove that every edge colouring of $K_{16}$ with three available colours contains a copy of $D(7,7)$ whose edges omit some colour.",
+      "title": "Ramsey equality for the balanced double star with seven leaves per centre"
+    },
+    "zh": {
+      "contribution": "冻结命题断言，无论怎样用三种可用颜色给十六顶点完全图的边染色，都存在一个每个中心各有七个叶顶点的双星作为普通子图，且该副本的所有边都避开同一种颜色。由于这棵树本身有十六个顶点，该命题等价于说这棵双星的避色拉姆齐数恰好是十六。反例染色表明，这个拉姆齐数至少是十七。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在关于双星避色拉姆齐数的预印本第一版中提出这个问题。Trureturing 通过针对生成副本的膨胀定理给出了反例染色。",
+      "motivation": "问题九点一询问，当完全图与平衡双星的顶点数相同时，若每条边有三种颜色可选，是否每种染色都包含一个所有边都避开同一种颜色的平衡双星副本。本条考虑每个中心各有七个叶顶点的情形。",
+      "statement": "判定 $R^3_2(D(7,7))=16$ 是否成立。等价地，证明或否证以下命题。对 $K_{16}$ 的每种三边染色，都存在一个 $D(7,7)$ 的副本以及一种颜色，使这个副本的所有边都避开该颜色。",
+      "title": "每侧七叶平衡双星的避色拉姆齐等号"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032658-2B94-SevenLeavesPerCentreDoubleStarRamseyEquality",
+  "review_scope": {
+    "boundary_cases": "D(7,7) 有 16 个顶点及 15 条边。n=15 已没有可容纳该树的单射。n=16 时每个副本都用遍 16 个宿主顶点。原文推论 3.2 给出 R₂³(D(7,7))≤23。 https://arxiv.org/pdf/2612.18292v1#page=3",
+    "correspondence": {
+      "conclusion": "审查的正命题是 R₂³(D(7,7)) = 16，即每个 K₁₆ 三边染色都存在一个全副本共用的缺色和一个普通 D(7,7) 副本。否证给出一个染色，其中对所有候选缺色和所有顶点双射，都有树边染成该颜色。",
+      "correspondence": "冻结 README 第 5、9、13 行保存英文题面、出处和假设。冻结登记的简体中文题面给出相同的等号及相同的 ∀χ ∃c ∃f ∀边 结构。Target 第 4–10 行定义树，第 11–13 行量化染色、缺色及副本，并逐边检查缺色图的补图。十六顶点的下界把固定宿主上的命题与 Ramsey 等号连接起来。",
+      "definitions": "定义 1.1 的 R₂³(G) 是使每个三边染色的完全图 Kₙ 都含有一个普通 G 副本且其边共同避开某种颜色的最小 n。颜色可以不用。D(7,7) 是一条中心边加上分别接到两端的两组互不相交的七个叶顶点。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "固定两侧各七叶、三种可用颜色和十六顶点宿主。χ 的定义域是完全图的无序边，允许一个或多个颜色在整张图中未出现。副本的定义允许宿主在同一批顶点上有额外边。",
+      "reviewer": "site-review-VH1M6Bw-3vD0gC5AgyQF1JqLhtGIuJHOnpWs9Tb9U5I",
+      "scope": "原句列出两个范围的并集。7 属于 2 至 9 的范围。审查这个固定取值的等号。Problem 9.1 第一句另问超过树阶的最小 a。Problem 9.2 另问极限、线性超额及更广参数范围。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t − 1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，标注 2026-12-11。PDF 页码及印刷页码均为 7，第 9 节 Problem 9.1 第二句为“Decide whether $R^3_2(D(a,a))=2a+2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 引文中的数学记号以 TeX 转录。固定 PDF 的 SHA-256 为 0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "Target 仅导入 Mathlib，使用不交和、Fin、Equiv、完全图边标记和简单图补图。自然语言的等价性另用原文定义 1.1、树阶下界及有限性。否证依赖固定版本的 Trureturing 声明及其十四顶点见证。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154",
+    "domains": "Lean 的 Fin 7 枚举每组叶，Bool 枚举两个中心，Fin 16 给宿主顶点编号，Fin 3 为可用色集合。对原文的颜色 1、2、3 与 Lean 的 0、1、2 作双射改名，得到同一染色问题。",
+    "nonvacuity": "K₁₆ 有 120 条边，三色集合有三个元素。单色染色是合法输入，取一个未用颜色和任意顶点双射即可得到合格副本。固定上游构造给出另一种合法染色，它同时堵住三种候选缺色。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+    "preparer": "site-publication-205b67d5393cc1dc45a512bc1f634926530f1f26",
+    "reviewer": "site-review-VH1M6Bw-3vD0gC5AgyQF1JqLhtGIuJHOnpWs9Tb9U5I",
+    "source_sha256": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd",
+    "target_digest": "00668304ef1540db0cc61c0a90f7927bf8ee34adc9927b1c83f1b3ea04888cf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, specialised to seven leaves per centre",
+    "path": "README.md",
+    "prior_credit": "Khamseh and Safareh posed this equality question. Trureturing's blow-up construction yields a three-colouring of the complete graph on sixteen vertices with no colour-avoiding copy of the seven-leaf-per-centre double star.\nKhamseh 与 Safareh 提出了这项等号判定。Trureturing 的膨胀构造给出了十六顶点完全图的一种三边染色，避开了所有缺少一种颜色的每侧七叶双星副本。",
+    "revision": "205b67d5393cc1dc45a512bc1f634926530f1f26",
+    "sha256": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd"
+  },
+  "source_digest": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd",
+  "sources": {
+    "README.md": {
+      "sha256": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Vertices := Bool ⊕ (Fin 7 ⊕ Fin 7)\n  let adjacent (u v : Vertices) : Prop :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 16) (Fin 3),\n    ∃ (c : Fin 3) (f : Vertices ≃ Fin 16),\n      ∀ u v, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)\n",
+    "state": "preparing",
+    "target_digest": "00668304ef1540db0cc61c0a90f7927bf8ee34adc9927b1c83f1b3ea04888cf2"
+  },
+  "target_id": "proposition"
+}

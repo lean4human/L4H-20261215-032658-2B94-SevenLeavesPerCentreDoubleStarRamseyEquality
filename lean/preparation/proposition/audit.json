@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第一段含 2 和 9。第二段含 11 和 27 并删去 15。7 落在第一段内部。没有从第二段或渐近域引入约束。",
+      "clause": "fixed-case",
+      "conclusion": "将 D(a,a) 和 2a+2 同时特化得到 R₂³(D(7,7))=16。冻结题面要求判定该固定等号，Lean 写出树阶上的正命题。",
+      "definitions": "平衡是两个中心的叶数相同，原文的 D(a,a) 在 a=7 时有 2+7+7 个顶点。Lean 两个 Fin 7 分别记这两组叶。",
+      "dependencies": "使用 Problem 9.1 第二句的范围与引言的 D(a,b) 定义，以及 2·7+2=16 的代入。",
+      "hypotheses": "纸面上 a 为叶数，7 是自然数且 2≤7≤9。这个取值直接满足第二句所列第一段范围。",
+      "nonvacuity": "两组七叶确实存在，例如以左组标号 0 至 6、右组标号 0 至 6 取互斥的带标签顶点。K₁₆ 足以承载这些叶与两中心。",
+      "quantifiers": "原句要求对所列范围内各个 a 分别作出判定。本条把 a 固定成 7，在这个取值下仍对所有三边染色量化。Target 没有自由叶数参数。",
+      "scope_and_credit": "提问归 Amir Khamseh 与 Mohammad Hassan Safareh。固定七叶选取 README 第 9 行和登记双语出处一致，数学见 Target 第 4 行。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 7 的首末编号为 0、6。编号 7 越界，左组的 0 与右组的 0 有不同构造子。",
+      "clause": "double-star-vertices",
+      "conclusion": "由不交和基数可得 2+7+7=16。同一编号的左右叶仍为不同顶点，与两个中心也均不同。任意纸面 D(7,7) 可按中心和叶组标记与这个类型一一对应。",
+      "definitions": "Bool ⊕ (Fin 7 ⊕ Fin 7) 是三个互不相交的部分。外层左项是中心，右项内的左右分支分别是两组叶。",
+      "dependencies": "用 Bool 的基数、Fin 的取值区间和 Sum 的不交性。",
+      "hypotheses": "固定每侧恰有七叶。两组以 Sum 构造子区分，组内以 Fin 值区分，中心用另一外层构造子。",
+      "nonvacuity": "可将两个中心映到 0、1，左组叶映到 2 至 8，右组叶映到 9 至 15，得到一项具体的顶点双射。",
+      "quantifiers": "两中心分别对应 false 和 true。每组叶对该组所有 i∈Fin 7 各有一个顶点，所有后续边检验覆盖这个顶点类型。",
+      "scope_and_credit": "README 第 13 行与 Target 第 4 行对应。中心和分侧叶的对象来自两位作者第 1 页的定义。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "false 与 true 的边在两个方向都成立。false 与右叶或 true 与左叶的配对为假。中心自环、叶自环及跨组叶对均为假。",
+      "clause": "double-star-adjacency",
+      "conclusion": "恰有一条中心边及 7+7 条悬挂边。交换参数保持关系。所有自身配对都使关系为假。按分组标记得到与原文 D(7,7) 的图同构。",
+      "definitions": "两中心的布尔值不等时有边。false 中心与每个左组叶相连，true 中心与每个右组叶相连。中心与叶的规则同时包含两个参数顺序。任意两叶之间均无边。",
+      "dependencies": "用 Bool 不等、Sum 模式匹配与每组七叶的基数。",
+      "hypotheses": "采用两组互不相交的七叶及两个不同中心。底图为有限简单无向图。",
+      "nonvacuity": "false 到左组编号 0、true 到右组编号 0 及 false 到 true 都是边，两个中心的度数均为 8。",
+      "quantifiers": "对任意两个树顶点 u、v 按它们的构造子分类。后续全称检查使用此关系的所有成立情形。",
+      "scope_and_credit": "README 第 13 行的树结构由 Target 第 5–10 行实现。中心边与悬挂边的归属来自两位作者第 1 页的双星定义。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无自环。标号 0、1、2 均可作颜色。恰用一种、两种或三种颜色的染色都在全称范围。",
+      "clause": "three-edge-colourings",
+      "conclusion": "用有限集双射重新编号顶点和颜色，可将每个合法纸面染色转为同一标签类型，反向读取每条边标签则得到一个纸面染色。",
+      "definitions": "TopEdgeLabeling (Fin 16) (Fin 3) 给顶点集 Fin 16 的完全简单图的每条边贴一个 Fin 3 标签，交换端点所得标签相同。",
+      "dependencies": "用 Mathlib 的 TopEdgeLabeling、完全图的不同端点边定义及 Fin 16、Fin 3。",
+      "hypotheses": "宿主固定为 K₁₆，色集恰有三种可用选择。定义 1.1 前约定颜色可未使用，类型中没有满射条件。",
+      "nonvacuity": "K₁₆ 的 120 条无序边可全部染 0。这个赋值合法，且可取未出现的色 1 检验副本。",
+      "quantifiers": "∀ χ 在取缺色与副本之前。对每个无序的不同宿主顶点对恰赋一个颜色，赋值函数可任意选择。",
+      "scope_and_credit": "README 第 5、13 行及登记中文假设与 Target 第 11 行对应。颜色可闲置来自两位作者第 1 页的染色约定。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中心边也受同一缺色检查。若 χ 全局未用 c，则该补图就是完全图。自环在两个图里都不存在。",
+      "clause": "common-omitted-colour",
+      "conclusion": "如果原图副本避开颜色 c，则它每条边在该补图中。若逐边补图条件成立，则 15 条树边都没有用 c，整个副本用至多两种颜色。",
+      "definitions": "χ.labelGraph c 在不同端点之间保留 χ 标为 c 的边。它在简单图中的补图对不同端点保留其余两种标签的边。",
+      "dependencies": "用 TopEdgeLabeling.labelGraph_adj、简单图补图及 f 的单射性。",
+      "hypotheses": "树的邻接点不同，且 f 是双射，所以像端点不同。由此在像点上，补图邻接等价于边的标签不等于 c。",
+      "nonvacuity": "把所有边染 0 并取 c=1，任何双射都会使 15 条树边在补图中。若某条副本边染 c，该 c 立即被排除。",
+      "quantifiers": "先固定任意 χ，再同时选一个 c 和一个 f，随后对所有满足 adjacent u v 的点对使用同一 c 和同一 f。二者可以随 χ 改变。",
+      "scope_and_credit": "README 第 5、13 行与 Target 第 12–13 行对应。共同缺色条件来自两位作者定义 1.1 前对 colour-avoiding 的定义。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "宿主若只有 15 个顶点则无此单射。大于 16 时一般副本可只占 16 个顶点，必须用单射定义。冻结目标的双射仅在阶数恰相等时使用。",
+      "clause": "ordinary-spanning-copy",
+      "conclusion": "原文的普通副本给出满足 Target 的双射。反过来，将树边沿双射取像即得到宿主补图的一个子图。额外宿主边可以留在子图之外。",
+      "definitions": "普通副本是保持树边的单射顶点映射。该目标使用 f : Vertices ≃ Fin 16，其底层映射为单射，并以逐边蕴涵表达边保持。",
+      "dependencies": "用有限等基数的单射即双射、图的边像以及 map_le_iff_le_comap 所表达的边保持。",
+      "hypotheses": "树与宿主均有 16 个顶点。有限等基数让任意普通副本的单射都自动满射，故可写为双射。",
+      "nonvacuity": "在全边染 0 的 K₁₆ 中取 c=1，补图有 120 条边。用任意双射取其中 15 条对应树边，即为普通生成副本。",
+      "quantifiers": "固定 χ 后存在一个 f 及一个 c，检查任意 u、v 上从树边到补图边的蕴涵。",
+      "scope_and_credit": "README 第 13 行的 ordinary subgraphs 与 Target 第 12–13 行对应。论文引言采用子图，Lemma 2.2 给出普通副本的邻点条件。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=15 不能容纳树，n=16 是第一个候选。若否证 P(16)，由下界和有限性得到整数阶至少为 17。一个坏染色已经足够，所得下界没有决定实际最小阶。",
+      "clause": "ramsey-equality",
+      "conclusion": "若 R₂³(D(7,7))=16，定义给出 P(16)。若 P(16)，最小性质给出 R₂³(D(7,7))≤16，再结合 ≥16 得等号。P(n) 向较大阶单调，因为可任取 n 个顶点限制染色再沿用副本。",
+      "definitions": "P(n) 对每个 χ 先选一个色与一个副本，再检查每条树边。R₂³(D(7,7)) 是这个强制性质的最小阶。",
+      "dependencies": "使用两位作者的定义 1.1、引言的顶点数下界、推论 3.2 和有限集单射基数。等价性独立于反例的存在。",
+      "hypotheses": "D(7,7) 有 16 个顶点。对 n<16，顶点单射不存在，并且 Kₙ 有合法染色，例如常值染色或空边集上的唯一赋值。因此 P(n) 为假。推论 3.2 的 t=3、a=7 满足其假设，给出不超过 23 的有限上界。",
+      "nonvacuity": "强制阶的候选集合至少含 23。K₁₆ 的染色集合也非空，所以 P(16) 既是实际的全称要求，也确可由单个合法染色否证。",
+      "quantifiers": "令 P(n) 表示每个 Kₙ 三边染色都有一个缺共同颜色的 D(7,7) 普通副本。定义 1.1 取所有满足 P(n) 的自然数 n 中最小者。Target 断言 P(16)。",
+      "scope_and_credit": "README 第 5、13 行及登记中英文等号与 Target 第 11–13 行对应。定义与下界属于论文，单独作为背景引文保存。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=6 是生成阶声明的首个允许值，SixLeafWitness.result 直接解决六叶 K₁₄ 的命题。在 a=7 使用其底图证书经膨胀得到 K₁₆。线性超额声明 exists_blowup_linear_excess 从 a=13 起适用，在 a=7 有 N=2a+2。原论文的定理 1.3 左侧下界也没有覆盖 7。",
+      "clause": "prior-countercolouring",
+      "conclusion": "对任意候选中心 x,y 和缺色 c，若中心边为 c 色则直接失败。若两中心的模十四余数不同且中心边避开 c，则底图给出同色共同邻点。若余数相同，任取另一个底图点，用底图性质取得当前余数类的 c 色邻点。该类在 K₁₆ 中至少有一个代表，与两个中心都以 c 色相连，故不能充当任一组的叶。七叶平衡双星必须用满 16 点，矛盾。于是 R₂³(D(7,7))≥17。",
+      "definitions": "Coloring a 是顶点集 Fin (2*a+2) 上完全图的三色边标记类型。HasSpanningCopy χ 是存在 c 与顶点双射 f，使 (doubleStar a).map f.toEmbedding ≤ (χ.labelGraph c)ᶜ。图包含等价于对每条树边的像检查补图邻接。a=7 时 doubleStar 的模式匹配与冻结 Target 相同。",
+      "dependencies": "使用提交 521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f 中的 SixLeafWitness.exists_six_witness 所提供的 allPairsTwoSteps 证书、exists_blowup_avoiding 和 exists_no_spanning_copy，以及 map_le_iff_le_comap 的逐边表述。将反例换算为 Ramsey 下界使用定义 1.1 和树阶下界。",
+      "hypotheses": "6≤7 成立。一般构造取 t=⌊(2a+1)/13⌋，N=2a+1+t，要求 14t≤N<2a+2+t。a=7 时 t=1，N=16，且 14≤16<17。固定底图在每一种颜色中令每对不同顶点相邻或有一个同色共同邻点。",
+      "nonvacuity": "固定源码给出对称的 14×14 颜色表。在 0 至 15 的宿主点上，对跨余数类的边沿用底表，同一余数类内部染 0。实际重放得到候选中心对按 c=0,1,2 分别为 78、82、80 对，每对都存在严格不同于两中心的 c 色共同邻点。",
+      "quantifiers": "exists_no_spanning_copy 的参数为自然数 a 且假设 6≤a，结论为 ∃χ : Coloring a, ¬ HasSpanningCopy χ。代入 a=7，固定这一个 χ 后，同时排除所有 c∈Fin 3 和所有 f，正好否证 ∀χ ∃c ∃f ∀树边 的目标。",
+      "scope_and_credit": "逐字引文锚定 README 第 5 行及 Target 第 11–13 行的被否证命题。原问归两位论文作者，登记的 prior-solution 和 priorCredit 将反例归给 Trureturing。固定上游声明与静态反例重放支持这一归功。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=2 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L381",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78c25b28da0bfa9821cc9a31e48edc2dbccc13ae04d6e88458f4fdfcccd542fe",
+  "repository": "lean4human/L4H-20261215-032658-2B94-SevenLeavesPerCentreDoubleStarRamseyEquality",
+  "reviewer_operation": "site-review-VH1M6Bw-3vD0gC5AgyQF1JqLhtGIuJHOnpWs9Tb9U5I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的扉页给出作者、题名和 2026-12-11 的版本日期。第 7 页第 9 节 Problem 9.1 第二句列举 2 至 9 及从 11 至 27 中删去 15 的平衡情形，询问每个取值是否满足 R₂³(D(a,a))=2a+2。代入 7 得到 D(7,7) 与 2·7+2=16。最小反例叶数属于第一句。极限及线性超额属于 Problem 9.2。论文自身的定理 1.3 的左侧下界适用 a∈{10,15} 或 a≥28，7 位于其条件之外。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8\n\n冻结 README 的英文题面、假设及出处与 admin-current.json 及 registered-context.json 保存的对应字段逐字相同。登记的中文题面明确要求对 K₁₆ 的每种三边染色存在一个 D(7,7) 副本及全副本共用的缺色。英文的 three available colours 和 may leave colours unused 与中文允许未用颜色的假设一致。两种题面都写 R₂³(D(7,7))=16，定义都给出下界 ≥16。中文明确说明副本允许额外宿主边，英文 ordinary subgraphs 给出相同约定。登记的 leanStatement 与冻结 Target 逐字相同。Mathlib 的完全图边标记和补图、有限集基数及图映射的逐边定义给出这两个题面与 Lean 的等价性。原文推论 3.2 给出有限上界 23。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3\n\n实际保存的第一条 reference 角色为 open-as-of，asOf 为 2026-12-11，origin.proposers 为 Amir Khamseh 和 Mohammad Hassan Safareh，origin.year 为 2026。定位及简中翻译均落在第 7 页第 9 节 Problem 9.1 第二句的七叶特例。日期对应 v1 当时以开放问题提出此判定的记录。第二条 reference 无 role，定位第 1 页定义 1.1、双星和顶点数下界，按背景引文理解。第三条保存为 prior-solution，双语 locator 均指向固定版本的生成阶膨胀构造。targetRegistration.authors 将提问归给两位论文作者，priorCredit 将反例染色归给 Trureturing，符合两份来源各自给出的内容。登记表的 open-question 描述原问形式。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144\n\n固定上游提交为 521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f。核对 BlowupLowerBound.lean 和 SixLeafWitness.lean 的 SHA-256 与 Git blob 标识后，直接阅读了两个固定文件。exists_no_spanning_copy 7 应用 6≤7，给出一个 Coloring 7 及 ¬ HasSpanningCopy χ。HasSpanningCopy 的图映射包含与 Target 对同一 c、f 的逐边蕴涵等价。实现交接提到的 dependent-family 来源绑定仍待确认。这个七叶判断有独立的原文定位、精确声明和反例重放作依据。使用固定 Lean 源码的 witnessTable 静态重放 273 个底图顶点对与颜色组合及 360 个宿主组合。宿主中中心边避开指定颜色的候选按色分别为 78、82、80 对，每对均有该色共同邻点，故所有候选都无法覆盖 D(7,7) 的 16 个顶点。交接的 Solution.lean 桥接仅作静态核对，其新解答的 Lean 内核及平台验证状态仍待回执。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L154 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L381\n\n所给查重回执条目 leaves-7 返回 HTTP 200、空候选和 nextBefore=null。此结论限于该回执。同源的固定 Problem 9.2 档案登记的是平衡双星 Ramsey 比率的收敛与极限表达式，常数极限陈述本身不判定 R₂³(D(7,7))=16。Sun Conjecture 3.11 的已受理请求提供审查结构示例。 https://arxiv.org/pdf/2612.18292v1#page=8",
+  "source_digest": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd",
+  "target_id": "proposition"
+}
