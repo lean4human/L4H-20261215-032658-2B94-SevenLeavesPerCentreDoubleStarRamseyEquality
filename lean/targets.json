@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "00668304ef1540db0cc61c0a90f7927bf8ee34adc9927b1c83f1b3ea04888cf2",
-      "source": {
-        "revision": "205b67d5393cc1dc45a512bc1f634926530f1f26",
-        "path": "README.md",
-        "sha256": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, specialised to seven leaves per centre",
-        "prior_credit": "Khamseh and Safareh posed this equality question. Trureturing's blow-up construction yields a three-colouring of the complete graph on sixteen vertices with no colour-avoiding copy of the seven-leaf-per-centre double star.\nKhamseh 与 Safareh 提出了这项等号判定。Trureturing 的膨胀构造给出了十六顶点完全图的一种三边染色，避开了所有缺少一种颜色的每侧七叶双星副本。"
-      },
       "reading": {
         "en": {
           "statement": "Determine whether $R^3_2(D(7,7))=16$. Equivalently, prove or disprove that every edge colouring of $K_{16}$ with three available colours contains a copy of $D(7,7)$ whose edges omit some colour.",
@@ -36,7 +23,44 @@
           "title": "每侧七叶平衡双星的避色拉姆齐等号",
           "value": "本题判定完全图的顶点数等于树的阶数时，任意三边染色是否保证存在每侧七叶的避色平衡双星。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "D(7,7) 有 16 个顶点及 15 条边。n=15 已没有可容纳该树的单射。n=16 时每个副本都用遍 16 个宿主顶点。原文推论 3.2 给出 R₂³(D(7,7))≤23。 https://arxiv.org/pdf/2612.18292v1#page=3",
+        "correspondence": {
+          "conclusion": "审查的正命题是 R₂³(D(7,7)) = 16，即每个 K₁₆ 三边染色都存在一个全副本共用的缺色和一个普通 D(7,7) 副本。否证给出一个染色，其中对所有候选缺色和所有顶点双射，都有树边染成该颜色。",
+          "correspondence": "冻结 README 第 5、9、13 行保存英文题面、出处和假设。冻结登记的简体中文题面给出相同的等号及相同的 ∀χ ∃c ∃f ∀边 结构。Target 第 4–10 行定义树，第 11–13 行量化染色、缺色及副本，并逐边检查缺色图的补图。十六顶点的下界把固定宿主上的命题与 Ramsey 等号连接起来。",
+          "definitions": "定义 1.1 的 R₂³(G) 是使每个三边染色的完全图 Kₙ 都含有一个普通 G 副本且其边共同避开某种颜色的最小 n。颜色可以不用。D(7,7) 是一条中心边加上分别接到两端的两组互不相交的七个叶顶点。 https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "固定两侧各七叶、三种可用颜色和十六顶点宿主。χ 的定义域是完全图的无序边，允许一个或多个颜色在整张图中未出现。副本的定义允许宿主在同一批顶点上有额外边。",
+          "reviewer": "site-review-VH1M6Bw-3vD0gC5AgyQF1JqLhtGIuJHOnpWs9Tb9U5I",
+          "scope": "原句列出两个范围的并集。7 属于 2 至 9 的范围。审查这个固定取值的等号。Problem 9.1 第一句另问超过树阶的最小 a。Problem 9.2 另问极限、线性超额及更广参数范围。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t − 1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，标注 2026-12-11。PDF 页码及印刷页码均为 7，第 9 节 Problem 9.1 第二句为“Decide whether $R^3_2(D(a,a))=2a+2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 引文中的数学记号以 TeX 转录。固定 PDF 的 SHA-256 为 0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c。 https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "Target 仅导入 Mathlib，使用不交和、Fin、Equiv、完全图边标记和简单图补图。自然语言的等价性另用原文定义 1.1、树阶下界及有限性。否证依赖固定版本的 Trureturing 声明及其十四顶点见证。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154",
+        "domains": "Lean 的 Fin 7 枚举每组叶，Bool 枚举两个中心，Fin 16 给宿主顶点编号，Fin 3 为可用色集合。对原文的颜色 1、2、3 与 Lean 的 0、1、2 作双射改名，得到同一染色问题。",
+        "evidence": {
+          "audit_sha256": "f989d573ccc14e9204694f53f5e0fa15ac17cfed560f94d76ed39a880097739e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78c25b28da0bfa9821cc9a31e48edc2dbccc13ae04d6e88458f4fdfcccd542fe"
+        },
+        "nonvacuity": "K₁₆ 有 120 条边，三色集合有三个元素。单色染色是合法输入，取一个未用颜色和任意顶点双射即可得到合格副本。固定上游构造给出另一种合法染色，它同时堵住三种候选缺色。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+        "preparer": "site-publication-205b67d5393cc1dc45a512bc1f634926530f1f26",
+        "reviewer": "site-review-VH1M6Bw-3vD0gC5AgyQF1JqLhtGIuJHOnpWs9Tb9U5I",
+        "source_sha256": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd",
+        "target_digest": "00668304ef1540db0cc61c0a90f7927bf8ee34adc9927b1c83f1b3ea04888cf2"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, specialised to seven leaves per centre",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed this equality question. Trureturing's blow-up construction yields a three-colouring of the complete graph on sixteen vertices with no colour-avoiding copy of the seven-leaf-per-centre double star.\nKhamseh 与 Safareh 提出了这项等号判定。Trureturing 的膨胀构造给出了十六顶点完全图的一种三边染色，避开了所有缺少一种颜色的每侧七叶双星副本。",
+        "revision": "205b67d5393cc1dc45a512bc1f634926530f1f26",
+        "sha256": "4401291baeea11a34da031174e9e8fc398a1b04c8d2b3a08fdcb933fd1778fdd"
+      },
+      "state": "ready",
+      "target_digest": "00668304ef1540db0cc61c0a90f7927bf8ee34adc9927b1c83f1b3ea04888cf2"
     }
   }
 }
